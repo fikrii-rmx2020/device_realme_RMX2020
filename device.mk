@@ -6,7 +6,7 @@ DEVICE_PATH := device/realme/RMX2020
 $(call inherit-product, vendor/realme/RMX2020/RMX2020-vendor.mk)
 
 PRODUCT_SHIPPING_API_LEVEL := 29
-PRODUCT_EXTRA_VNDK_VERSIONS := 29
+# VNDK 29 is the platform version on 17.1; no EXTRA_VNDK (that was for 18.1)
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_BUILD_SUPER_PARTITION := false
 PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
@@ -73,6 +73,6 @@ PRODUCT_PACKAGES += libshim_showlogo
 
 # Vendor overlay (soundtrigger disable fragment etc.)
 PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(DEVICE_PATH)/vendor-overlay/,$(TARGET_COPY_OUT_PRODUCT)/vendor_overlay/$(PRODUCT_EXTRA_VNDK_VERSIONS))
+    $(call find-copy-subdir-files,*,$(DEVICE_PATH)/vendor-overlay/,$(TARGET_COPY_OUT_PRODUCT)/vendor_overlay/29)
 
 PRODUCT_PACKAGES += wpa_supplicant.conf
