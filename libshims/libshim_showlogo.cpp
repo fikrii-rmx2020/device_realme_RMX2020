@@ -9,7 +9,7 @@ extern "C" void _ZN7android21SurfaceComposerClient11Transaction20setDisplayProje
         const sp<IBinder>& token, uint32_t orientation,
         const Rect& layerStackRect, const Rect& displayRect) {
     SurfaceComposerClient::Transaction t;
-    t.setDisplayProjection(token, static_cast<ui::Rotation>(orientation),
+    t.setDisplayProjection(token, orientation,
                            layerStackRect, displayRect);
     t.apply();
 }
