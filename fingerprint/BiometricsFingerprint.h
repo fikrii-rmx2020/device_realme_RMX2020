@@ -19,7 +19,8 @@ class OppoClientCallback;
 // The vendor service may register late; we never exit on missing
 // vendor service, we retry lazily and report SYS_EIO meanwhile.
 struct BiometricsFingerprint : public IBiometricsFingerprint {
-    BiometricsFingerprint() = default;
+    BiometricsFingerprint();
+    ~BiometricsFingerprint();
     Return<uint64_t> setNotify(const sp<AospCallback>& cb) override;
     Return<uint64_t> preEnroll() override;
     Return<RequestStatus> enroll(const hidl_array<uint8_t, 69>& hat,
