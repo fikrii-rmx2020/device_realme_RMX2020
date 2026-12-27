@@ -61,6 +61,9 @@ class OppoClientCallback : public oppo::IBiometricsFingerprintClientCallback {
                                           const hidl_vec<hidl_string>&) override { return Void(); }
 };
 
+BiometricsFingerprint::BiometricsFingerprint() = default;
+BiometricsFingerprint::~BiometricsFingerprint() = default;
+
 sp<oppo::IBiometricsFingerprint> BiometricsFingerprint::vendor() {
     std::lock_guard<std::mutex> lock(mLock);
     if (mVendor == nullptr) {
