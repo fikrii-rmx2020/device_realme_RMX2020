@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# Narrowed from the base tree's `allow domain debugfs_ion:dir search`.
-allow hal_graphics_allocator_default debugfs_ion:dir search;
-allow surfaceflinger debugfs_ion:dir search;
+# debugfs_ion does not exist in Q plat policy (R+ type) and nothing
+# labels /sys/kernel/debug/ion with it here. Q plat policy already has
+# `allow domain debugfs:dir search`, so the narrowed ion rules from the
+# base tree are redundant on 17.1 and were removed (checkpolicy:
+# unknown type debugfs_ion, run 52144869744).
