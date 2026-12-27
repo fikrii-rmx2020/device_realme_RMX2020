@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+# Narrowed from the base tree's `allow domain debugfs_ion:dir search`.
+allow hal_graphics_allocator_default debugfs_ion:dir search;
+allow surfaceflinger debugfs_ion:dir search;

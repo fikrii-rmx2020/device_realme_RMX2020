@@ -1,0 +1,43 @@
+# RMX2020 init, LineageOS 17.1. No early adbd, no airplane hack.
+on init
+    mount none /vendor/lost+found /vendor/overlay bind
+    setprop sys.usb.ffs.aio_compat 1
+    setprop persist.vendor.vilte_support 0
+    # Override vendor fstab before mounts, revert at post-fs
+    # (SELinux label on the bind mount breaks some MTK daemons).
+    mount none /system/etc/fstab.mt6768 /vendor/etc/fstab.mt6768 bind
+
+on fs
+    mount_all /vendor/etc/fstab.mt6768 --early
+    mount_all /vendor/etc/fstab.mt6768 --late
+
+on post-fs
+    umount /vendor/etc/fstab.mt6768
+
+on post-fs-data
+    chmod 0660 /dev/video0
+    chmod 0660 /dev/video1
+    mkdir /data/gf_data 0700 system system
+    mkdir /data/system/gf_data 0700 system system
+    mkdir /data/images 0700 system system
+    chown system system /sys/class/power_supply/usb/otg_switch
+    chmod 0660 /sys/class/power_supply/usb/otg_switch
+    chown system system /sys/kernel/oppo_display/hbm
+    chmod 0660 /sys/kernel/oppo_display/hbm
+    write /proc/touchpanel/oppo_tp_limit_enable 0
+    stop console
+
+on boot
+    chown system system /dev/goodix_fp
+
+on property:sys.boot_completed=1
+    setprop vendor.oppo.biometrics.fingerprint.boot_completed 1
+    swapon_all /vendor/fstab.enableswap
+
+# Disable AOSP RIL if MTK RIL is up
+on property:vendor.ril.mtk=1
+    stop vendor.ril-daemon
+
+service face_hal /system/bin/true
+    oneshot
+    disabled

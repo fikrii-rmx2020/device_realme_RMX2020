@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+type kpoc_charger, domain;
+init_daemon_domain(kpoc_charger)
+allow kpoc_charger sysfs:file rw_file_perms;
+allow kpoc_charger sysfs:dir r_dir_perms;
+allow kpoc_charger graphics_device:chr_file rw_file_perms;
+allow kpoc_charger input_device:chr_file r_file_perms;
+allow kpoc_charger kmsg_device:chr_file write;
+# NOT permissive. Add narrow rules from AVCs on first enforcing boot.

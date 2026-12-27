@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+# IMS app runs in radio-adjacent context; allow service lookups.
+allow radio hal_telephony_hwservice:hwservice_manager find;
+binder_call(radio, hwservicemanager)

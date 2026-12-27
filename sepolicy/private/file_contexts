@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+/system/bin/kpoc_charger    u:object_r:kpoc_charger_exec:s0
+/system/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service\.RMX2020 u:object_r:hal_fingerprint_RMX2020_exec:s0
+/system/product/vendor_overlay(/.*)? u:object_r:vendor_overlay_file:s0
+/vendor/bin/init\.oppo\.fingerprints\.sh u:object_r:vendor_file:s0

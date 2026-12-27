@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+type kpoc_charger_exec, exec_type, file_type;
+type hal_fingerprint_RMX2020_exec, exec_type, file_type;
+type vendor_overlay_file, file_type;
+type vendor_perf_profile_data_file, file_type;
+type vendor_oppo_fingerprint_data_file, file_type;

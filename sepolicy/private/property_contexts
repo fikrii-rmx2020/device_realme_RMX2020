@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+persist.sys.phh.ims.    u:object_r:system_prop:s0
+persist.dbg.volte_avail_ovr u:object_r:system_prop:s0
+persist.dbg.vt_avail_ovr u:object_r:system_prop:s0
+persist.dbg.wfc_avail_ovr u:object_r:system_prop:s0
+persist.dbg.allow_ims_off u:object_r:system_prop:s0

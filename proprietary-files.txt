@@ -1,0 +1,25 @@
+# System-side proprietary files for RMX2020 (reference list).
+# Blobs are provided by the vendor tree in the build manifest
+# (Realme-G70-Series vendor_realme_RMX2020, 11-rmui1), extracted
+# from RMUI1 stock. Re-pin hashes against A.59 before release.
+# EngineerMode intentionally removed (clean vanilla).
+
+# APNs
+etc/apns-conf.xml:product/etc/apns-conf.xml
+
+# Bluetooth aptX
+lib64/libaptX_encoder.so
+lib64/libaptXHD_encoder.so
+
+# IMS (phh ImsService, com.mediatek.ims)
+-priv-app/ImsService/ImsService.apk
+
+# KPOC off-mode charging
+bin/kpoc_charger
+etc/init/kpoc_charger.rc
+lib/libshowlogo.so
+
+# Camera vendor_overlay libs (unpinned; re-pin from A.59)
+vendor/lib/libdpframework.so:product/vendor_overlay/29/lib/libdpframework.so
+vendor/lib64/libdpframework.so:product/vendor_overlay/29/lib64/libdpframework.so
+vendor/lib/libvpud_vcodec.so:product/vendor_overlay/29/lib/libvpud_vcodec.so

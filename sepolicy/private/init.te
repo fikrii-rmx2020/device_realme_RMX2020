@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+# Vendor-overlay bind mount + fstab override mount in init.rc.
+allow init vendor_overlay_file:dir mounton;
+allow init vendor_overlay_file:file mounton;
+allow init vendor_file:dir mounton;
+allow init vendor_file:file mounton;
+allow init system_file:file mounton;
+allow init proc_touchpanel:file write;

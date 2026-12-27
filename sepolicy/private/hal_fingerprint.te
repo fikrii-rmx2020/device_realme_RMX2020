@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+type hal_fingerprint_RMX2020, domain;
+typeattribute hal_fingerprint_RMX2020 halserverdomain;
+init_daemon_domain(hal_fingerprint_RMX2020)
+allow hal_fingerprint_RMX2020 hal_fingerprint_service:service_manager { add find };
+binder_call(hal_fingerprint_RMX2020, servicemanager)
+binder_call(hal_fingerprint_RMX2020, hwservicemanager)
+binder_call(hal_fingerprint_RMX2020, system_server)
+allow hal_fingerprint_RMX2020 hwservicemanager_prop:file read;
+allow hal_fingerprint_RMX2020 vendor_oppo_fingerprint_data_file:dir { create_dir_perms };
+allow hal_fingerprint_RMX2020 vendor_oppo_fingerprint_data_file:file { create_file_perms };
+allow hal_fingerprint_RMX2020 sysfs_fingerprint:file rw_file_perms;
+allow hal_fingerprint_RMX2020 sysfs_fingerprint:dir r_dir_perms;
+# TODO(bring-up): hwservice lookup to the vendor oppo fingerprint
+# service + /dev/esfp0, /dev/silead_fp device rules from AVC log.
