@@ -1,5 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 type hal_fingerprint_RMX2020, domain;
+# Binary lives in /system/bin/hw (plat-private policy), so this is a
+# coredomain; without it, full-Treble neverallows in domain.te:645/678
+# forbid servicemanager binder call + service_manager find
+# (sepolicy_neverallows failure, run 52155814804).
+typeattribute hal_fingerprint_RMX2020 coredomain;
 typeattribute hal_fingerprint_RMX2020 halserverdomain;
 init_daemon_domain(hal_fingerprint_RMX2020)
 allow hal_fingerprint_RMX2020 hal_fingerprint_service:service_manager { add find };
