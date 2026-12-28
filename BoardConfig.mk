@@ -105,3 +105,7 @@ TARGET_LD_SHIM_LIBS := /system/lib/libshowlogo.so|libshim_showlogo.so
 
 # Display density: 720x1560 panel, stock ~320dpi class.
 TARGET_SCREEN_DENSITY := 320
+
+# Audio: Q requires XML audio policy (stock vendor policy is XML);
+# flag was dropped as default in R+ tree this was backported from.
+USE_XML_AUDIO_POLICY_CONF := 1
