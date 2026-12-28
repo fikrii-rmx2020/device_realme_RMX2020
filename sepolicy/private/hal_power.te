@@ -1,2 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-allow hal_power_default sysfs:file rw_file_perms;
+# hal_power_default is an R+ plat type, absent from Q plat policy
+# (checkpolicy: unknown type, run 52198526385). The stock vendor
+# power HAL carries the hal_power attribute, so grant via the
+# attribute to keep the sysfs write the base tree intended.
+allow hal_power sysfs:file rw_file_perms;
