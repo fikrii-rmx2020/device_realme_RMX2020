@@ -43,10 +43,9 @@ TARGET_KERNEL_CLANG_COMPILE := true
 # The 18.1 tree pinned r353983c1, which 17.1 may not ship. If the
 # Q kernel branch needs a specific clang, pin it here after checking.
 BOARD_KERNEL_IMAGE_NAME := Image.gz
-# DTBO expected from kernel build. If the Q kernel does not emit
-# dtbo.img, add stock A.59 dtbo.img to prebuilt/ and set
-# BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
-TARGET_NEEDS_DTBOIMAGE := true
+# Q kernel has no dtbo.img target (run 52265820825); use stock
+# prebuilt dtbo from Realme-G70-Series lineage-18.1-rmui1 tree.
+BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
 BOARD_MKBOOTIMG_ARGS += --base $(BOARD_KERNEL_BASE)
 BOARD_MKBOOTIMG_ARGS += --pagesize $(BOARD_KERNEL_PAGESIZE)
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
