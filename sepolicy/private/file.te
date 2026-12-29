@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-type kpoc_charger_exec, exec_type, file_type;
-type hal_fingerprint_RMX2020_exec, exec_type, file_type;
+# Binaries/files under /system (see file_contexts): sepolicy_tests
+# requires system_file_type for every type used on /system
+# (run 52427274756, 78%).
+type kpoc_charger_exec, exec_type, file_type, system_file_type;
+type hal_fingerprint_RMX2020_exec, exec_type, file_type, system_file_type;
+typeattribute vendor_overlay_file system_file_type;
 type vendor_perf_profile_data_file, file_type;
 type vendor_oppo_fingerprint_data_file, file_type;
 type proc_touchpanel, fs_type, proc_type;

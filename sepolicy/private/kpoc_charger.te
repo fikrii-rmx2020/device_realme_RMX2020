@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-type kpoc_charger, domain;
+# Executed from /system/bin/kpoc_charger, so treble_sepolicy_tests
+# requires coredomain (run 52427274756, 78%).
+type kpoc_charger, domain, coredomain;
 init_daemon_domain(kpoc_charger)
 allow kpoc_charger sysfs:file rw_file_perms;
 allow kpoc_charger sysfs:dir r_dir_perms;
