@@ -1,10 +1,17 @@
 # SPDX-License-Identifier: Apache-2.0
-# Binaries/files under /system (see file_contexts): sepolicy_tests
+# Binaries under /system/bin (see file_contexts): sepolicy_tests
 # requires system_file_type for every type used on /system
 # (run 52427274756, 78%).
 type kpoc_charger_exec, exec_type, file_type, system_file_type;
 type hal_fingerprint_RMX2020_exec, exec_type, file_type, system_file_type;
-typeattribute vendor_overlay_file system_file_type;
+# NOTE: vendor_overlay_file must NOT get system_file_type. It is a
+# vendor_file_type (plat public/file.te) for /vendor/overlay RROs;
+# tagging it system_file_type makes every vendor domain's
+# read/execute of it violate the vendor-access-system neverallows
+# (run 52472737949, sepolicy_neverallows). The vendor_overlay/29
+# contents are already labeled vendor_file by plat file_contexts
+# (/(product|system/product)/vendor_overlay/[0-9]+/.*), so this
+# tree must not label that path itself.
 type vendor_perf_profile_data_file, file_type;
 type vendor_oppo_fingerprint_data_file, file_type;
 type proc_touchpanel, fs_type, proc_type;

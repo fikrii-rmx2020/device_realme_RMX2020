@@ -1,11 +1,18 @@
 # SPDX-License-Identifier: Apache-2.0
 # Executed from /system/bin/kpoc_charger, so treble_sepolicy_tests
-# requires coredomain (run 52427274756, 78%).
-type kpoc_charger, domain, coredomain;
+# requires coredomain (run 52427274756, 78%). As a coredomain it
+# may not rw generic sysfs files (private/coredomain.te neverallow,
+# run 52472737949): battery/LED state goes through the health and
+# light HALs instead, like other MTK Treble kpoc policy.
+type kpoc_charger, domain, coredomain, halclientdomain, hal_health_client, hal_light_client;
 init_daemon_domain(kpoc_charger)
-allow kpoc_charger sysfs:file rw_file_perms;
 allow kpoc_charger sysfs:dir r_dir_perms;
+allow kpoc_charger sysfs_batteryinfo:dir r_dir_perms;
+allow kpoc_charger sysfs_leds:dir r_dir_perms;
+allow kpoc_charger sysfs_power:file rw_file_perms;
 allow kpoc_charger graphics_device:chr_file rw_file_perms;
 allow kpoc_charger input_device:chr_file r_file_perms;
 allow kpoc_charger kmsg_device:chr_file write;
+allow kpoc_charger rtc_device:chr_file rw_file_perms;
+allow kpoc_charger self:netlink_kobject_uevent_socket { create bind read setopt };
 # NOT permissive. Add narrow rules from AVCs on first enforcing boot.
